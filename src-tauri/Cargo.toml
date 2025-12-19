@@ -1,0 +1,37 @@
+[package]
+name = "moonlight-setup"
+version = "1.0.0"
+description = "Moonlight Streaming Setup Tool"
+authors = ["Moonlight Setup"]
+license = ""
+repository = ""
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "1.5", features = [] }
+
+[dependencies]
+tauri = { version = "1.6", features = [ "process-relaunch", "process-exit", "shell-open", "dialog-all"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.11", features = ["stream", "native-tls"] }
+futures-util = "0.3"
+anyhow = "1.0"
+thiserror = "1.0"
+log = "0.4"
+
+[target.'cfg(windows)'.dependencies]
+wmi = "0.13"
+winreg = "0.52"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
