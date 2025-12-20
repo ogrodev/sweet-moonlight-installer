@@ -1,8 +1,8 @@
-# Moonlight Setup
+# SweetMoonlightInstaller
 
 <div align="center">
 
-![Moonlight Setup](https://img.shields.io/badge/Moonlight-Setup-76b900?style=for-the-badge&logo=nvidia&logoColor=white)
+![SweetMoonlightInstaller](https://img.shields.io/badge/Sweet-MoonlightInstaller-76b900?style=for-the-badge&logo=nvidia&logoColor=white)
 ![Tauri](https://img.shields.io/badge/Tauri-1.6-24C8D8?style=for-the-badge&logo=tauri&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 
@@ -19,13 +19,14 @@
 
 ## Sobre
 
-O **Moonlight Setup** e uma aplicacao desktop portatil que automatiza a configuracao de maquinas Windows para streaming de jogos usando o Moonlight. Com uma interface moderna e intuitiva, voce pode configurar seu PC como servidor (HOST) ou cliente em poucos cliques.
+O **SweetMoonlightInstaller** e uma aplicacao desktop portatil que automatiza a configuracao de maquinas Windows para streaming de jogos usando o Moonlight. Com uma interface moderna e intuitiva, voce pode configurar seu PC como servidor (HOST) ou cliente em poucos cliques.
 
 ## Funcionalidades
 
 ### Configuracao como HOST
 - Instalacao automatica do **NVIDIA GeForce Experience**
 - Instalacao e configuracao do **ZeroTier One** para conexao remota
+- Instalacao do **Moonlight Game Streaming**
 - Instalacao do **Internet Hosting Tool** para facilitar o streaming
 - Bloqueio de atualizacoes automaticas do NVIDIA
 
@@ -44,20 +45,20 @@ Baixe a ultima versao na pagina de [Releases](../../releases).
 
 | Arquivo | Descricao |
 |---------|-----------|
-| `Moonlight Setup.exe` | Executavel portatil (recomendado) |
-| `Moonlight Setup_x.x.x_x64-setup.exe` | Instalador NSIS |
+| `SweetMoonlightInstaller.exe` | Executavel portatil (recomendado) |
+| `SweetMoonlightInstaller_x.x.x_x64-setup.exe` | Instalador NSIS |
 
 ## Como Usar
 
 ### Requisitos
 - Windows 10/11 (64-bit)
-- Privilegios de Administrador
+- Privilegios de Administrador (solicitado automaticamente)
 - GPU NVIDIA (para modo HOST)
 
 ### Passo a Passo
 
 1. **Baixe** o executavel portatil
-2. **Execute como Administrador** (clique direito → Executar como administrador)
+2. **Execute** o aplicativo (ele solicitara privilegios de administrador automaticamente)
 3. **Escolha uma opcao** no menu principal:
 
 | Opcao | Descricao |
@@ -73,18 +74,8 @@ Baixe a ultima versao na pagina de [Releases](../../releases).
 
 1. Acesse [my.zerotier.com](https://my.zerotier.com) e crie uma conta
 2. Crie uma nova rede e copie o **Network ID** (16 caracteres)
-3. Use este ID quando solicitado pelo Moonlight Setup
+3. Use este ID quando solicitado pelo SweetMoonlightInstaller
 4. Autorize os dispositivos no painel do ZeroTier
-
-## Screenshots
-
-<div align="center">
-
-| Menu Principal | Configuracao HOST |
-|:--------------:|:-----------------:|
-| Interface com opcoes de configuracao | Progresso da instalacao |
-
-</div>
 
 ## Desenvolvimento
 
@@ -97,7 +88,7 @@ Baixe a ultima versao na pagina de [Releases](../../releases).
 ### Estrutura do Projeto
 
 ```
-moonlight-setup/
+SweetMoonlightInstaller/
 ├── src/                    # Frontend (Svelte)
 │   ├── lib/
 │   │   ├── components/     # Componentes UI
