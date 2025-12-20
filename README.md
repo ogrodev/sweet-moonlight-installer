@@ -121,7 +121,7 @@ npm run tauri:build
 - [Rust](https://rustup.rs/) (stable)
 - [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) (Windows)
 
-## Licenca
+## Licença
 
 Este projeto e distribuido para uso pessoal e educacional.
 
