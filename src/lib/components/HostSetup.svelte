@@ -14,6 +14,7 @@
   let installers = {
     'GeForce Experience': { status: 'pending' as const, progress: 0, downloaded: 0, total: 0, speed: 0, skip: false },
     'ZeroTier': { status: 'pending' as const, progress: 0, downloaded: 0, total: 0, speed: 0, skip: false },
+    'Moonlight': { status: 'pending' as const, progress: 0, downloaded: 0, total: 0, speed: 0, skip: false },
     'Internet Hosting Tool': { status: 'pending' as const, progress: 0, downloaded: 0, total: 0, speed: 0, skip: false },
   };
   let currentDownload: string | null = null;
@@ -22,12 +23,14 @@
   const INSTALLER_URLS = {
     'GeForce Experience': 'https://us.download.nvidia.com/GFE/GFEClient/3.28.0.417/GeForce_Experience_v3.28.0.417.exe',
     'ZeroTier': 'https://download.zerotier.com/RELEASES/1.14.2/dist/ZeroTier%20One.msi',
+    'Moonlight': 'https://github.com/moonlight-stream/moonlight-qt/releases/download/v6.1.0/MoonlightSetup-6.1.0.exe',
     'Internet Hosting Tool': 'https://github.com/moonlight-stream/Internet-Streaming-Helper/releases/download/v5.6.1-r2/InternetHostingToolSetup-v5.6.1.exe',
   };
 
   const INSTALL_PATHS = {
     'GeForce Experience': 'C:\\Program Files\\NVIDIA Corporation\\NVIDIA GeForce Experience\\NVIDIA GeForce Experience.exe',
     'ZeroTier': 'C:\\Program Files (x86)\\ZeroTier\\One\\zerotier-one_x64.exe',
+    'Moonlight': 'C:\\Program Files\\Moonlight Game Streaming Project\\Moonlight.exe',
     'Internet Hosting Tool': '', // Check via registry
   };
 
@@ -114,6 +117,7 @@
     const installArgs: Record<string, string[]> = {
       'GeForce Experience': ['/s'],
       'ZeroTier': ['/quiet', '/norestart'],
+      'Moonlight': ['/S'],
       'Internet Hosting Tool': ['/quiet', '/norestart'],
     };
 
