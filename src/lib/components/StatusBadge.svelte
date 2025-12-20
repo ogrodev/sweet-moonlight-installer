@@ -3,14 +3,14 @@
   export let name: string;
   export let error: string | undefined = undefined;
 
-  const statusConfig: Record<string, { label: string; icon: string; class: string }> = {
+  const statusConfig: Record<string, { label: string; icon: string; class: string; isSpinner?: boolean }> = {
     pending: { label: 'Pendente', icon: '○', class: 'status-pending' },
     downloading: { label: 'Baixando...', icon: '↓', class: 'status-info' },
-    installing: { label: 'Instalando...', icon: '⟳', class: 'status-warning' },
+    installing: { label: 'Instalando...', icon: '', class: 'status-warning', isSpinner: true },
     completed: { label: 'Instalado', icon: '✓', class: 'status-success' },
     failed: { label: 'Falhou', icon: '✗', class: 'status-error' },
     skipped: { label: 'Pulado', icon: '→', class: 'status-pending' },
-    uninstalling: { label: 'Desinstalando...', icon: '⟳', class: 'status-warning' },
+    uninstalling: { label: 'Desinstalando...', icon: '', class: 'status-warning', isSpinner: true },
     uninstalled: { label: 'Desinstalado', icon: '✓', class: 'status-success' },
   };
 
@@ -19,7 +19,11 @@
 
 <div class="status-row">
   <div class="status-info">
-    <span class="status-icon {config.class}">{config.icon}</span>
+    {#if config.isSpinner}
+      <span class="spinner"></span>
+    {:else}
+      <span class="status-icon {config.class}">{config.icon}</span>
+    {/if}
     <span class="status-name">{name}</span>
   </div>
   <div class="status-badge-container">
@@ -37,7 +41,7 @@
     justify-content: space-between;
     flex-wrap: wrap;
     gap: var(--spacing-sm);
-    padding: var(--spacing-md);
+    padding: var(--spacing-sm) var(--spacing-md);
     background: var(--bg-secondary);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
@@ -59,8 +63,14 @@
     animation: bounce 1s ease infinite;
   }
 
-  .status-icon.status-warning {
-    animation: spin 1s linear infinite;
+  .spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border-subtle);
+    border-top-color: var(--accent-yellow);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    flex-shrink: 0;
   }
 
   @keyframes bounce {

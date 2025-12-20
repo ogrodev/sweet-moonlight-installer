@@ -6,11 +6,16 @@ use std::process::Command;
 use tauri::Window;
 
 #[cfg(windows)]
+use std::os::windows::process::CommandExt;
+#[cfg(windows)]
 use wmi::{COMLibrary, Variant, WMIConnection};
 #[cfg(windows)]
 use winreg::enums::*;
 #[cfg(windows)]
 use winreg::RegKey;
+
+#[cfg(windows)]
+const CREATE_NO_WINDOW: u32 = 0x08000000;
 
 // ============================================================================
 // DATA STRUCTURES
@@ -92,6 +97,7 @@ pub fn get_system_info() -> Result<SystemInfo, String> {
 fn is_elevated() -> bool {
     Command::new("net")
         .args(["session"])
+        .creation_flags(CREATE_NO_WINDOW)
         .output()
         .map(|o| o.status.success())
         .unwrap_or(false)
@@ -314,6 +320,14 @@ pub fn install_software(
         (installer_path.clone(), arguments)
     };
 
+    #[cfg(windows)]
+    let output = Command::new(&program)
+        .args(&args)
+        .creation_flags(CREATE_NO_WINDOW)
+        .output()
+        .map_err(|e| format!("Falha ao executar instalador: {}", e))?;
+
+    #[cfg(not(windows))]
     let output = Command::new(&program)
         .args(&args)
         .output()
@@ -371,15 +385,35 @@ pub fn join_zerotier_network(cli_path: String, network_id: String) -> Result<Joi
         return Err("Network ID invalido. Deve ter 16 caracteres hexadecimais.".to_string());
     }
 
-    // Start service if needed
-    Command::new("net")
-        .args(["start", "ZeroTierOneService"])
-        .output()
-        .ok();
+    #[cfg(windows)]
+    {
+        // Start service if needed (silent)
+        Command::new("net")
+            .args(["start", "ZeroTierOneService"])
+            .creation_flags(CREATE_NO_WINDOW)
+            .output()
+            .ok();
+    }
+
+    #[cfg(not(windows))]
+    {
+        Command::new("net")
+            .args(["start", "ZeroTierOneService"])
+            .output()
+            .ok();
+    }
 
     std::thread::sleep(std::time::Duration::from_secs(2));
 
     // Join network
+    #[cfg(windows)]
+    let join_output = Command::new(&cli_path)
+        .args(["join", &network_id])
+        .creation_flags(CREATE_NO_WINDOW)
+        .output()
+        .map_err(|e| e.to_string())?;
+
+    #[cfg(not(windows))]
     let join_output = Command::new(&cli_path)
         .args(["join", &network_id])
         .output()
@@ -390,6 +424,14 @@ pub fn join_zerotier_network(cli_path: String, network_id: String) -> Result<Joi
     std::thread::sleep(std::time::Duration::from_secs(3));
 
     // Verify join
+    #[cfg(windows)]
+    let verify_output = Command::new(&cli_path)
+        .args(["listnetworks"])
+        .creation_flags(CREATE_NO_WINDOW)
+        .output()
+        .map_err(|e| e.to_string())?;
+
+    #[cfg(not(windows))]
     let verify_output = Command::new(&cli_path)
         .args(["listnetworks"])
         .output()
@@ -399,6 +441,20 @@ pub fn join_zerotier_network(cli_path: String, network_id: String) -> Result<Joi
     let joined = networks.contains(&network_id.to_lowercase());
 
     // Get device ID
+    #[cfg(windows)]
+    let device_id = Command::new(&cli_path)
+        .args(["info"])
+        .creation_flags(CREATE_NO_WINDOW)
+        .output()
+        .ok()
+        .and_then(|o| {
+            let info = String::from_utf8_lossy(&o.stdout);
+            info.split_whitespace()
+                .find(|s| s.len() == 10 && s.chars().all(|c| c.is_ascii_hexdigit()))
+                .map(|s| s.to_string())
+        });
+
+    #[cfg(not(windows))]
     let device_id = Command::new(&cli_path)
         .args(["info"])
         .output()
@@ -555,19 +611,20 @@ pub fn uninstall_app(app_name: String) -> Result<UninstallResult, String> {
         let result = match app_name.as_str() {
             "ZeroTier One" => {
                 // Stop ZeroTier service first
-                Command::new("net").args(["stop", "ZeroTierOneService"]).output().ok();
+                Command::new("net").args(["stop", "ZeroTierOneService"]).creation_flags(CREATE_NO_WINDOW).output().ok();
                 kill_processes(&["zerotier-one", "zerotier"]);
                 uninstall_via_registry("ZeroTier")
             },
             "Moonlight" => {
-                kill_processes(&["Moonlight"]);
+                // Be specific - kill "Moonlight.exe" not "Moonlight Setup.exe" (our app)
+                kill_process_exact("Moonlight.exe");
                 uninstall_via_registry("Moonlight")
             },
             "NVIDIA GeForce Experience" => {
                 // Stop NVIDIA services and kill processes
-                Command::new("net").args(["stop", "NvContainerLocalSystem"]).output().ok();
-                Command::new("net").args(["stop", "NvContainerNetworkService"]).output().ok();
-                Command::new("net").args(["stop", "NVDisplay.ContainerLocalSystem"]).output().ok();
+                Command::new("net").args(["stop", "NvContainerLocalSystem"]).creation_flags(CREATE_NO_WINDOW).output().ok();
+                Command::new("net").args(["stop", "NvContainerNetworkService"]).creation_flags(CREATE_NO_WINDOW).output().ok();
+                Command::new("net").args(["stop", "NVDisplay.ContainerLocalSystem"]).creation_flags(CREATE_NO_WINDOW).output().ok();
                 kill_processes(&[
                     "NVIDIA GeForce Experience",
                     "NVIDIA Share",
@@ -613,12 +670,23 @@ pub fn uninstall_app(app_name: String) -> Result<UninstallResult, String> {
 #[cfg(windows)]
 fn kill_processes(names: &[&str]) {
     for name in names {
-        // Use taskkill to forcefully terminate processes
+        // Use taskkill to forcefully terminate processes (wildcard match)
         Command::new("taskkill")
             .args(["/F", "/IM", &format!("{}*", name)])
+            .creation_flags(CREATE_NO_WINDOW)
             .output()
             .ok();
     }
+}
+
+#[cfg(windows)]
+fn kill_process_exact(name: &str) {
+    // Use taskkill with exact process name (no wildcard)
+    Command::new("taskkill")
+        .args(["/F", "/IM", name])
+        .creation_flags(CREATE_NO_WINDOW)
+        .output()
+        .ok();
 }
 
 #[cfg(windows)]
@@ -698,9 +766,10 @@ fn run_uninstaller(uninstall_string: &str, app_name: &str) -> Result<String, Str
         (exe_path, vec!["/S".to_string()])
     };
 
-    // Run the uninstaller
+    // Run the uninstaller silently (no window)
     let output = Command::new(&cmd)
         .args(&args)
+        .creation_flags(CREATE_NO_WINDOW)
         .output()
         .map_err(|e| format!("Erro ao executar desinstalador: {}", e))?;
 
@@ -712,6 +781,7 @@ fn run_uninstaller(uninstall_string: &str, app_name: &str) -> Result<String, Str
         // Try running without silent flags as fallback
         let output2 = Command::new("cmd")
             .args(["/C", uninstall_string])
+            .creation_flags(CREATE_NO_WINDOW)
             .output();
 
         match output2 {

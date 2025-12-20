@@ -273,27 +273,22 @@ input[type="text"]::placeholder {
 }
 
 .status-success {
-  background: rgba(118, 185, 0, 0.2);
   color: var(--accent-green);
 }
 
 .status-error {
-  background: rgba(255, 68, 68, 0.2);
   color: var(--accent-red);
 }
 
 .status-warning {
-  background: rgba(255, 204, 0, 0.2);
   color: var(--accent-yellow);
 }
 
 .status-info {
-  background: rgba(0, 255, 200, 0.2);
   color: var(--accent-cyan);
 }
 
 .status-pending {
-  background: rgba(255, 255, 255, 0.1);
   color: var(--text-muted);
 }
 

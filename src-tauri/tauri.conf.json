@@ -48,7 +48,7 @@
           "headerImage": null,
           "sidebarImage": null,
           "license": null,
-          "installMode": "currentUser",
+          "installMode": "perMachine",
           "languages": ["PortugueseBR"]
         }
       }
