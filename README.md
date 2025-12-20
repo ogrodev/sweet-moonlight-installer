@@ -138,6 +138,6 @@ Este projeto e distribuido para uso pessoal e educacional.
 
 <div align="center">
 
-Feito com :heart: para a comunidade Moonlight
+Feito com :heart: para a comunidade do L2
 
 </div>
