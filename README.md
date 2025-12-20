@@ -6,7 +6,7 @@
 ![Tauri](https://img.shields.io/badge/Tauri-1.6-24C8D8?style=for-the-badge&logo=tauri&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 
-**Ferramenta de configuracao automatica para streaming via Moonlight**
+**Ferramenta de configuração automatica para streaming via Moonlight**
 
 [Funcionalidades](#-funcionalidades) •
 [Download](#-download) •
@@ -19,23 +19,23 @@
 
 ## Sobre
 
-O **SweetMoonlightInstaller** e uma aplicacao desktop portatil que automatiza a configuracao de maquinas Windows para streaming de jogos usando o Moonlight. Com uma interface moderna e intuitiva, voce pode configurar seu PC como servidor (HOST) ou cliente em poucos cliques.
+O **SweetMoonlightInstaller** e uma aplicacao desktop portatil que automatiza a configuração de maquinas Windows para streaming de jogos usando o Moonlight. Com uma interface moderna e intuitiva, voce pode configurar seu PC como servidor (HOST) ou cliente em poucos cliques.
 
 ## Funcionalidades
 
-### Configuracao como HOST
+### Configuração como HOST
 - Instalacao automatica do **NVIDIA GeForce Experience**
-- Instalacao e configuracao do **ZeroTier One** para conexao remota
+- Instalacao e configuração do **ZeroTier One** para conexao remota
 - Instalacao do **Moonlight Game Streaming**
 - Instalacao do **Internet Hosting Tool** para facilitar o streaming
-- Bloqueio de atualizacoes automaticas do NVIDIA
+- Bloqueio de atualizações automaticas do NVIDIA
 
-### Configuracao como CLIENT
+### Configuração como CLIENT
 - Instalacao automatica do **Moonlight Game Streaming**
-- Instalacao e configuracao do **ZeroTier One**
+- Instalacao e configuração do **ZeroTier One**
 
 ### Utilitarios
-- **Desativar Updates NVIDIA** - Bloqueia atualizacoes automaticas do GeForce Experience
+- **Desativar Updates NVIDIA** - Bloqueia atualizações automaticas do GeForce Experience
 - **Entrar em Rede ZeroTier** - Conecta rapidamente a uma rede VPN
 - **Desinstalar Aplicativos** - Remove todos os apps instalados pelo setup
 
@@ -65,10 +65,10 @@ Baixe a ultima versao na pagina de [Releases](../../releases).
 |-------|-----------|
 | **Configurar como HOST** | Para o PC que vai transmitir os jogos (requer GPU NVIDIA) |
 | **Configurar como CLIENT** | Para o PC/dispositivo que vai receber o streaming |
-| **Desativar Updates NVIDIA** | Impede atualizacoes automaticas do GeForce Experience |
+| **Desativar Updates NVIDIA** | Impede atualizações automaticas do GeForce Experience |
 | **Entrar em Rede ZeroTier** | Conecta a uma rede VPN existente |
 
-4. **Siga as instrucoes** na tela para cada configuracao
+4. **Siga as instruções** na tela para cada configuração
 
 ### Configurando uma Rede ZeroTier
 
@@ -98,7 +98,7 @@ SweetMoonlightInstaller/
 │   ├── src/
 │   │   ├── main.rs         # Ponto de entrada
 │   │   └── commands.rs     # Comandos Tauri
-│   └── tauri.conf.json     # Configuracao Tauri
+│   └── tauri.conf.json     # Configuração Tauri
 └── initial_scripts/        # Scripts PowerShell originais
 ```
 
