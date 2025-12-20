@@ -6,7 +6,7 @@
     "distDir": "../build"
   },
   "package": {
-    "productName": "Moonlight Setup",
+    "productName": "SweetMoonlightInstaller",
     "version": "1.0.0"
   },
   "tauri": {
@@ -58,7 +58,7 @@
     },
     "windows": [
       {
-        "title": "Moonlight Setup",
+        "title": "SweetMoonlightInstaller",
         "width": 700,
         "height": 720,
         "minWidth": 600,
